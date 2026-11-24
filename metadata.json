@@ -1,0 +1,6 @@
+{
+  "name": "Skyline Education System (SES) Portal",
+  "description": "School management platform for Skyline Education System Rawalakot featuring configurable per-class grading scales (Oxford Junior Wing & FBISE SSC/HSSC), mobile-first teacher attendance and gradebook, real-time parent progress portal, admin analytics, AES-GCM encrypted notes, cloud backups, and a zero-cost hosting guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

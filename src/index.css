@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --ses-navy: #0B1930;
+    --ses-navy-deep: #0A192F;
+    --ses-amber: #CA8A04;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.print-only {
+  display: none;
+}
+
+.print-only-flex {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.4 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-only-flex {
+    display: flex !important;
+  }
+
+  /* Reset desktop sidebar padding and container limits */
+  .print-layout-content {
+    padding-left: 0 !important;
+    display: block !important;
+  }
+
+  .print-main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .print-full {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Enforce crisp black-and-white institutional styling across Admin, Gradebook, and Parent views */
+  .print-full *,
+  .print-full *::before,
+  .print-full *::after {
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .print-full [class*="bg-"] {
+    background-color: #ffffff !important;
+    background-image: none !important;
+  }
+
+  .print-full [class*="border-"] {
+    border-color: #404040 !important;
+  }
+
+  .print-full [class*="rounded-xl"],
+  .print-full [class*="rounded-lg"] {
+    border-radius: 4px !important;
+  }
+
+  .print-full .print-muted {
+    color: #333333 !important;
+  }
+
+  /* Prevent clipping of horizontal scroll wrappers and avoid mid-card page splits */
+  .print-full .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  .print-card,
+  .print-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Official transcript & attendance report tables */
+  .print-full table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 9.5pt !important;
+  }
+
+  .print-full thead {
+    display: table-header-group;
+  }
+
+  .print-full tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-full th,
+  .print-full td {
+    border: 1px solid #525252 !important;
+    padding: 6px 8px !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-full thead th {
+    background-color: #f3f4f6 !important;
+    border-bottom: 2px solid #000000 !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 8.5pt !important;
+    letter-spacing: 0.03em;
+  }
+
+  /* Clean monochrome rendering for Recharts analytics & crest logo */
+  .print-full svg,
+  .print-full img,
+  .print-full .recharts-wrapper {
+    filter: grayscale(100%) contrast(120%) !important;
+  }
+
+  /* Format Gradebook & Roll Call inputs cleanly as printed text */
+  .print-full input,
+  .print-full select,
+  .print-full textarea {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    color: #000000 !important;
+    font-weight: 500 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    width: auto !important;
+  }
+
+  .print-full input::placeholder,
+  .print-full textarea::placeholder {
+    color: transparent !important;
+  }
+
+  /* Official letterhead & signature rules */
+  .print-letterhead {
+    border-bottom: 2px solid #000000 !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .print-signature-footer {
+    border-top: 1px solid #000000 !important;
+    margin-top: 24px !important;
+    padding-top: 14px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
